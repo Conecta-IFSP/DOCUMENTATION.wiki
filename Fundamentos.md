@@ -27,7 +27,7 @@ ValidationPipe usa whitelist=true e transform=true: campos sem decoradores são 
 
 ## Versões do projeto
 
-A coluna resolvida foi lida de package-lock.json da revisão, e a declarada vem de package.json. Não confundimos SDK do Expo, versão do app e versão do sistema operacional.
+A coluna resolvida foi lida de package-lock.json da revisão, e a declarada vem de package.json. Não confundimos SDK do Expo, versão do app e versão do sistema operacional. A tabela do FRONTEND foi atualizada em 26/11/2026 a partir do commit 0e09f40 (inclui as atualizações do Expo SDK 58 e a biblioteca react-native-webview, usada pelo manual offline); a do BACKEND foi conferida na mesma data e não mudou.
 
 
 ### FRONTEND
@@ -38,25 +38,25 @@ A coluna resolvida foi lida de package-lock.json da revisão, e a declarada vem 
 | @react-native-community/datetimepicker | 9.2.1 | 9.2.1 |
 | @react-native-google-signin/google-signin | ^16.1.5 | 16.1.5 |
 | @react-native-vector-icons/ionicons | ^14.0.0 | 14.0.0 |
-| expo | ^58.0.23 | 58.0.23 |
-| expo-asset | ~58.0.20 | 58.0.21 |
-| expo-auth-session | ~58.0.17 | 58.0.17 |
+| expo | ~58.0.26 | 58.0.26 |
+| expo-asset | ~58.0.21 | 58.0.21 |
+| expo-auth-session | ~58.0.19 | 58.0.19 |
 | expo-build-properties | ~58.0.12 | 58.0.12 |
 | expo-clipboard | ~58.0.4 | 58.0.4 |
 | expo-constants | ~58.0.15 | 58.0.16 |
-| expo-dev-client | ~58.0.18 | 58.0.18 |
-| expo-document-picker | ~58.0.4 | 58.0.4 |
-| expo-file-system | ~58.0.13 | 58.0.13 |
-| expo-font | ~58.0.11 | 58.0.11 |
-| expo-linear-gradient | ~58.0.3 | 58.0.3 |
-| expo-linking | ~58.0.16 | 58.0.16 |
-| expo-local-authentication | ~58.0.2 | 58.0.2 |
-| expo-print | ~58.0.8 | 58.0.8 |
-| expo-router | ~58.0.30 | 58.0.30 |
-| expo-secure-store | ~58.0.2 | 58.0.2 |
-| expo-sharing | ~58.0.22 | 58.0.22 |
-| expo-splash-screen | ~58.0.13 | 58.0.13 |
-| expo-status-bar | ~58.0.4 | 58.0.4 |
+| expo-dev-client | ~58.0.21 | 58.0.21 |
+| expo-document-picker | ~58.0.5 | 58.0.5 |
+| expo-file-system | ~58.0.14 | 58.0.14 |
+| expo-font | ~58.0.11 | 58.0.12 |
+| expo-linear-gradient | ~58.0.4 | 58.0.4 |
+| expo-linking | ~58.0.17 | 58.0.17 |
+| expo-local-authentication | ~58.0.3 | 58.0.3 |
+| expo-print | ~58.0.9 | 58.0.9 |
+| expo-router | ~58.0.32 | 58.0.32 |
+| expo-secure-store | ~58.0.3 | 58.0.3 |
+| expo-sharing | ~58.0.23 | 58.0.23 |
+| expo-splash-screen | ~58.0.14 | 58.0.14 |
+| expo-status-bar | ~58.0.5 | 58.0.5 |
 | expo-system-ui | ~58.0.7 | 58.0.7 |
 | react | 19.3.0 | 19.3.0 |
 | react-dom | 19.3.0 | 19.3.0 |
@@ -68,6 +68,7 @@ A coluna resolvida foi lida de package-lock.json da revisão, e a declarada vem 
 | react-native-safe-area-context | ~5.11.1 | 5.11.1 |
 | react-native-screens | ~4.30.1 | 4.30.1 |
 | react-native-web | ^0.21.4 | 0.21.4 |
+| react-native-webview | 14.0.1 | 14.0.1 |
 | react-native-worklets | 0.13.0 | 0.13.0 |
 | @types/react | ~19.3.0 | 19.3.0 |
 | eslint | ^9.39.1 | 9.39.5 |
@@ -152,7 +153,7 @@ Não usamos “condições normais” nem tempos não medidos como resultado apr
 | RNF-GER-05 | Reprodutibilidade: npm ci, build/typecheck, lint e testes completam com código0 em cópia limpa e versões registradas. | Backend executado; frontend npm ci falhou por lockfile inconsistente, apesar das demais verificações após instalação alternativa. |
 | RNF-GER-06 | Persistência: dados confirmados permanecem após reiniciar cliente e servidor usando a mesma base; migração não exige reset. | Roteiro com base de teste e backup; não executado nesta revisão. |
 | RNF-GER-07 | Interoperabilidade: CSV UTF-8 com BOM mantém acentos, aspas e quebras; células externas não iniciam fórmula interpretável. | Testes de csvRelatorioIndividual executados; abertura em planilhas alvo ainda deve ser conferida. |
-| RNF-GER-08 | Uso offline da Ajuda: conteúdo embutido, expansão e pesquisa funcionam sem rede; PDF externo informa falha pelo navegador. | Registro manual da equipe para Ajuda, com cenário modo avião; restante do app depende da API. |
+| RNF-GER-08 | Uso offline da Ajuda: conteúdo embutido, expansão e pesquisa funcionam sem rede; o manual em PDF é exibido dentro do aplicativo, a partir de arquivos empacotados, também sem rede. | Registro manual da equipe para Ajuda, com cenário modo avião; o manual offline aguarda nova execução em aparelho (ver Validação e testes); restante do app depende da API. |
 | RNF-GER-09 | Segurança de distribuição: segredos do servidor não integram código cliente nem Wiki; conexões públicas usam HTTPS. | Revisão de configuração e implantação; URL local HTTP não comprova HTTPS em produção. |
 
 ## Catálogo completo de endpoints
@@ -226,8 +227,9 @@ Rotas de apoio, como seleção de organização e candidatos, complementam os ca
 | POST | /reunioes/:id/votacoes/:votacaoId/votos | ReunioesController.votar(id, votacaoId, dto, req) | ReunioesService.votar(id, votacaoId, dto.opcao, req.usuario.sub) |
 | POST | /reunioes/:id/votacoes/:votacaoId/encerrar | ReunioesController.encerrarVotacao(id, votacaoId, req) | ReunioesService.encerrarVotacao(id, votacaoId, req.usuario.sub) |
 | GET | /sistema/status | SistemaController.status() | SistemaService.status() |
+| GET | /sistema/sobre | SistemaController.sobre() | SistemaService.sobre() |
 | GET | /sistema/relatorios | SistemaController.relatorios() | SistemaService.relatorios() |
-| POST | /sistema/reset | SistemaController.reset() | SistemaService.reset() |
+| POST | /sistema/reset | SistemaController.reset(requisicao, dto) | SistemaService.reset(requisicao.usuario.sub, dto.senha) |
 | POST | /sistema/popular-teste | SistemaController.popularDadosDeTeste() | SistemaService.popularDadosDeTeste() |
 | POST | /usuarios | UsuariosController.criar(createUsuarioDto) | UsuariosService.criar(createUsuarioDto) |
 | GET | /usuarios | UsuariosController.listar() | UsuariosService.listar() |

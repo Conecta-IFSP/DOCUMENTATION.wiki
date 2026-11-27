@@ -16,6 +16,20 @@ Ambiente: Windows, Node 24.14.0, npm 11.14.1; cópias separadas dos commits de r
 | Frontend npm run typecheck / npm run lint | Aprovados após instalação alternativa | Resultados limitados ao ambiente preparado. |
 | Frontend node --test tests/*.test.cjs | 18 testes aprovados | Ajuda5, horários4, relatório4, sessão5. |
 
+## Verificações de 26/11/2026
+
+Realizadas no Windows, depois da integração das branches homolog do frontend e do backend. Cada linha registra apenas o que foi feito; o que não foi executado consta como tal.
+
+| Verificação | Resultado | Limite da evidência |
+| --- | --- | --- |
+| Backend npm run build, após o merge | Concluído sem erros | Compilação; os testes automatizados não foram executados nesta data. |
+| Frontend npm run typecheck, após o merge | Concluído sem erros de tipo | Análise de tipos; o lint e os testes não foram executados nesta data. |
+| Tela Sistema: Sobre, Status e Relatórios | Conferida na tela, com o aplicativo em execução, pelo autor do módulo | Verificação manual sem roteiro registrado. |
+| Popular dados de teste | Pendente de nova execução | Exige as sete variáveis TEST_USERS_PASSWORD e TEST_USER_* no .env; sem elas a API responde 400. |
+| Reset com RESET e senha do administrador | Não executado | Evita apagar a base usada nos demais testes; a regra está descrita em RF-SIS-03. |
+| Manual dentro do aplicativo | Renderização do PDF conferida em navegador desktop; aparelhos Android e iPhone pendentes | A WebView do Android pode exigir CARREGAR_POR_ARQUIVO=true se mostrar tela branca. |
+| PDFs da ata e do relatório individual no Android, após a correção de entregarPdf | Não executado em aparelho | A correção compartilha o arquivo original quando o aplicativo não consegue renomeá-lo por falta de permissão de leitura. |
+
 ## Integração com MongoDB isolado
 
 Os scripts de relatório individual e de presença/notificações foram executados com sucesso em bancos temporários separados dos dados do aplicativo. O relatório utilizou MongoDB na porta 27020; o script de presença utiliza a porta 27019. A primeira tentativa de presença falhou por ausência do serviço nessa porta; após iniciar a instância isolada, a execução passou. Os scripts criam e removem suas próprias bases de teste. Estes resultados comprovam os cenários dos scripts, sem validar entrega real de e-mail ou interface nativa.
@@ -60,6 +74,15 @@ Preservamos abaixo o registro publicado em DOCUMENTATION/main, revisão 50383b6.
 
 [Fonte do registro](https://github.com/Conecta-IFSP/DOCUMENTATION/blob/50383b6cd1da8084a5a6ca88634dfa42df4b9d92/4%20-%20Incremento3/manual-de-utilizacao/7%20-%20testes-manual-de-utilizacao.md).
 
+### Atualização de 26/11/2026 — manual dentro do aplicativo
+
+Desde 25/11/2026 o manual abre dentro do aplicativo, sem rede, e não mais no navegador. Por isso, CT-MAN-09, CT-MAN-10 e a parte de CT-MAN-09 em CT-MAN-12 descrevem o comportamento anterior; seus resultados de 13/11/2026 permanecem como histórico e não valem para o manual atual. Os casos abaixo cobrem o comportamento novo e continuam pendentes de execução em aparelho.
+
+| ID | Requisito | Pré-condições | Passos | Resultado esperado | Resultado obtido |
+|---|---|---|---|---|---|
+| CT-MAN-14 | RF-MAN-02 | Tela Ajuda aberta, aparelho sem internet (modo avião). | Tocar em "Ver manual completo (PDF)". | A tela "Manual de utilização" abre, mostra "Abrindo o manual…" e depois as páginas, com o indicador de progresso, sem usar rede. | Pendente: executar em Android e iPhone. |
+| CT-MAN-15 | RF-MAN-02 | Manual com falha de exibição (WebView encerrada ou tempo esgotado). | Tocar em "Tentar de novo". | O visualizador é remontado e relê os arquivos empacotados. | Pendente: depende de reproduzir a falha em aparelho. |
+
 ## Roteiro comum de aceitação ainda pendente
 
 | ID | Pré-condições e passos | Esperado / situação |
@@ -78,7 +101,7 @@ Preservamos abaixo o registro publicado em DOCUMENTATION/main, revisão 50383b6.
 - A mudança de senha não revoga globalmente JWTs emitidos; a saída implementada é local no cliente.
 - O prazo da ata é armazenado e exibido, mas avaliarAta() não bloqueia por expiração.
 - Retirar usuário da organização pode deixar comissão sem responsável; os fluxos de comissão permitem regularização, mas não há transferência automática nesse caminho.
-- Reset não limpa notificacoes. Exclusão de organização remove comissões sem uma transação que inclua todas as reuniões/anexos.
+- O reset passou a limpar também notificacoes (26/11/2026), mas executa as exclusões com Promise.all, sem transação. A exclusão de organização remove comissões sem uma transação que inclua todas as reuniões/anexos.
 - Avisos são internos ao aplicativo, sem push em segundo plano. Alguns avisos históricos continuam visíveis após resolução; a tela orienta consultar o estado atual.
 - O login tem rodapé fora do KeyboardAwareScrollView e rolagem condicionada ao teclado. Não declarar responsividade integral comprovada.
 - Não há limite de espera explícito no fetch central do cliente.

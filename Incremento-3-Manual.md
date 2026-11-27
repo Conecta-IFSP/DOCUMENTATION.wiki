@@ -2,7 +2,7 @@
 
 [Início](Home) · [Arquitetura e padrão](Fundamentos) · [Modelo e dicionário de dados](Modelo-de-dados) · [Testes e limitações](Validacao-e-testes)
 
-Esta página reúne os casos de uso, requisitos funcionais, contratos, classes e sequências de manual de utilização. A referência é a homolog de 13/11/2026 identificada na página inicial. Os requisitos descrevem o comportamento dessa revisão, inclusive as condições de recusa.
+Esta página reúne os casos de uso, requisitos funcionais, contratos, classes e sequências de manual de utilização. A referência é a homolog de 26/11/2026 identificada na página inicial. Os requisitos descrevem o comportamento dessa revisão, inclusive as condições de recusa.
 
 ## Atores e limites
 
@@ -60,15 +60,15 @@ sequenceDiagram
 | Campo | Especificação |
 | --- | --- |
 | Função | Abrir manual completo |
-| Descrição | PDF publicado no GitHub aberto externamente. Manual disponível no navegador. |
-| Entradas | URL_MANUAL_PDF embutida no aplicativo. |
-| Origem | Visitante ou usuário autenticado. TelaAjuda. |
-| Saída | PDF publicado no GitHub aberto externamente. |
-| Destino | TelaAjuda; persistência somente quando descrita na Ação. |
-| Ação | TelaAjuda mostra Ver manual completo (PDF) se URL_MANUAL_PDF não está vazia. Linking.openURL(URL_MANUAL_PDF) abre o navegador no arquivo versionado em DOCUMENTATION/main/4 - Incremento3/manual-de-utilizacao/manual-usuario/Manual-do-Usuario-Conecta.pdf. Não gera novo PDF nem salva no banco. |
-| Pré-condição | URL configurada e aplicativo capaz de abrir links. |
-| Pós-condição | Manual disponível no navegador. |
-| Efeitos colaterais | Exige rede para buscar o arquivo não armazenado localmente. |
+| Descrição | Manual do usuário em PDF exibido dentro do aplicativo, sem rede. Manual exibido página a página. |
+| Entradas | Arquivos assets/manual/manual.pdf, assets/pdfjs/pdf.min.js.txt e assets/pdfjs/pdf.worker.min.js.txt (PDF.js 3.11.174) empacotados no aplicativo; cor de fundo do tema ativo. |
+| Origem | Visitante ou usuário autenticado. TelaAjuda e TelaManual. |
+| Saída | Páginas do manual exibidas como imagens em uma WebView, com o indicador "Carregando página N de T"; em falha, mensagem de erro e botão Tentar de novo. |
+| Destino | TelaManual; persistência somente em memória, conforme a Ação. |
+| Ação | TelaAjuda mostra Ver manual completo (PDF); router.push('/manual') abre TelaManual, rota fora dos grupos protegidos que abre com ou sem login e exibe o componente ManualPdf. Na primeira abertura, prepararConteudo() lê o PDF e os dois arquivos do PDF.js com expo-asset e expo-file-system (as extensões pdf e txt estão registradas em metro.config.js) e monta um único HTML com o PDF em base64 e os scripts embutidos; o HTML fica em cache em memória por cor de fundo, então as aberturas seguintes não releem os arquivos. A WebView (react-native-webview) carrega o HTML por source html; a constante CARREGAR_POR_ARQUIVO=true grava o HTML em Paths.cache e carrega por uri, alternativa prevista para WebViews que mostrem tela branca com HTML grande. Dentro da WebView, o PDF.js desenha cada página em um único canvas reaproveitado e a converte em imagem JPEG (qualidade 0,85) para limitar o uso de memória, e informa o andamento por postMessage (progresso, pronto ou erro). O worker do PDF.js é criado a partir de um Blob; se não responder em 3 s, o PDF.js passa a rodar na thread principal. Um vigia de 30 s, renovado a cada página, reporta erro por travamento (não conta o tempo com o aplicativo em segundo plano). Em erro, TelaManual mostra "Não foi possível abrir o manual. Tente de novo; se continuar, consulte as perguntas da Ajuda." e o botão Tentar de novo, que remonta o visualizador e relê os arquivos. Não usa rede, API nem banco. |
+| Pré-condição | Aplicativo instalado com o manual e o PDF.js empacotados; login e rede não obrigatórios. |
+| Pós-condição | Manual exibido no aplicativo. |
+| Efeitos colaterais | Não exige rede. A primeira abertura é mais lenta, pela leitura dos arquivos e montagem do HTML; depois disso o HTML permanece em memória até o aplicativo ser fechado. |
 
 #### SD-MAN-02
 
@@ -77,12 +77,27 @@ sequenceDiagram
     autonumber
     actor U as Visitante ou usuário autenticado
     participant T as TelaAjuda
-    participant S as Linking
+    participant M as TelaManual
+    participant V as ManualPdf
+    participant W as WebView com PDF.js
     Note over U,T: Abrir manual completo
-    T->>S: openURL(URL_MANUAL_PDF)
-    Note over T,S: Abre arquivo externo no navegador, nenhuma gravação
-    S-->>T: resultado ou erro
-    Note over T: Manual disponível no navegador.
+    U->>T: toca em Ver manual completo (PDF)
+    T->>M: router.push("/manual")
+    M->>V: exibe ManualPdf
+    V->>V: obterConteudo(corFundo)
+    Note over V: Lê o PDF e o PDF.js dos arquivos empacotados, sem rede
+    V->>W: carrega o HTML com o PDF em base64
+    loop para cada página
+        W->>W: renderiza no canvas e converte em imagem
+        W-->>V: postMessage progresso (pagina, total)
+    end
+    alt manual exibido
+        W-->>V: postMessage pronto (total)
+        Note over V: Manual exibido no aplicativo.
+    else falha ou tempo esgotado
+        W-->>V: postMessage erro (detalhe)
+        V-->>U: mensagem de erro e botão Tentar de novo
+    end
 ```
 
 ## Classes e componentes
@@ -108,7 +123,17 @@ classDiagram
         string pergunta
         string perfil
     }
+    class TelaManual {
+        <<component>>
+    }
+    class ManualPdf {
+        <<component>>
+        obterConteudo(corFundo)
+        aoTentarDeNovo()
+    }
     TelaAjuda ..> TopicoAjuda : le
+    TelaAjuda ..> TelaManual : abre pela rota /manual
+    TelaManual ..> ManualPdf : exibe
     TopicoAjuda "1" *-- "1..*" PerguntaAjuda : contem
 ```
 
@@ -117,13 +142,15 @@ classDiagram
 | TelaAjuda | Apresenta tópicos, controla expansão por alternar() e navegação por voltar(). |
 | TopicoAjuda | Agrupa identificador, título e perguntas do manual embutido. |
 | PerguntaAjuda | Define identificador, pergunta, resposta e indicação de perfil. |
+| TelaManual | Tela "Manual de utilização" (rota /manual), aberta com ou sem login; contém o ManualPdf. |
+| ManualPdf | Monta o HTML com o PDF e o PDF.js (obterConteudo), controla a WebView, recebe as mensagens de progresso, pronto e erro, e oferece Tentar de novo. |
 
 
 `TopicoAjuda` e `PerguntaAjuda` são tipos TypeScript definidos em `src/constants/ajuda.ts`; não possuem coleção nem tabela persistente. `perfil` vale `todos` ou `responsavel`; `resposta` aceita texto ou lista somente leitura de textos. `id` é uma chave textual definida no código, sem incremento automático.
 
 ## Contratos e rotas
 
-A pesquisa e a expansão usam dados locais. A abertura do PDF usa Linking.openURL(URL_MANUAL_PDF); não há endpoint próprio de Ajuda no backend.
+A pesquisa e a expansão usam dados locais. A abertura do manual usa a rota local /manual (TelaManual) e arquivos empacotados no aplicativo; não há endpoint próprio de Ajuda ou de manual no backend, nem chamada de rede.
 
 
 ## Qualidade e verificação

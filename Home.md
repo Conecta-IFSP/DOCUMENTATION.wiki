@@ -4,12 +4,12 @@ A documentação está organizada por incremento e área funcional. Cada página
 
 ## Versão de referência
 
-Revisão em 13/11/2026, baseada nas branches homolog do frontend/backend e main da documentação.
+Revisão em 26/11/2026, baseada nas branches homolog do frontend/backend e main da documentação. Nesta data foram atualizadas a página de administração do sistema e o catálogo de endpoints; as demais páginas seguem a revisão de 13/11/2026 (FRONTEND 66806e4, BACKEND 08a5b3e).
 
 | Repositório | Branch | Commit |
 | --- | --- | --- |
-| FRONTEND | homolog | [66806e4](https://github.com/Conecta-IFSP/FRONTEND/commit/66806e42ef4889bff2aeb92f070619b897e4429b) |
-| BACKEND | homolog | [08a5b3e](https://github.com/Conecta-IFSP/BACKEND/commit/08a5b3ed9e6d9e194e6bd7b05739063a8743424d) |
+| FRONTEND | homolog | [0e09f40](https://github.com/Conecta-IFSP/FRONTEND/commit/0e09f40) |
+| BACKEND | homolog | [23ab910](https://github.com/Conecta-IFSP/BACKEND/commit/23ab910) |
 | DOCUMENTATION | main | [50383b6](https://github.com/Conecta-IFSP/DOCUMENTATION/commit/50383b6cd1da8084a5a6ca88634dfa42df4b9d92) |
 
 ## Proposta e fundamentos

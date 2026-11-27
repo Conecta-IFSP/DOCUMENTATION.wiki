@@ -1,58 +1,91 @@
-# Conecta+ — documentação do sistema
+# Conecta+ — documentação do projeto
 
-A documentação está organizada por incremento e área funcional. Cada página de área reúne casos de uso, requisitos, classes, contratos e sequências; o modelo de dados e os critérios de qualidade são compartilhados para evitar definições diferentes do mesmo campo.
+Este repositório reúne a especificação funcional, técnica e de testes do **Conecta+**, aplicação acadêmica para gestão de organizações, comissões e reuniões.
 
-## Versão de referência
+## Base usada nesta revisão
 
-Revisão em 26/11/2026, baseada nas branches homolog do frontend/backend e main da documentação. Nesta data foram atualizadas a página de administração do sistema e o catálogo de endpoints; as demais páginas seguem a revisão de 13/11/2026 (FRONTEND 66806e4, BACKEND 08a5b3e).
+| Repositório     | Referência auditada                                     |
+| --------------- | --------------------------------------------------------- |
+| `FRONTEND`      | branch `main`, versão de 27/11/2026                        |
+| `BACKEND`       | branch `main`, versão de 27/11/2026                        |
+| `DOCUMENTATION` | documentação publicada                                    |
 
-| Repositório | Branch | Commit |
-| --- | --- | --- |
-| FRONTEND | homolog | [0e09f40](https://github.com/Conecta-IFSP/FRONTEND/commit/0e09f40) |
-| BACKEND | homolog | [23ab910](https://github.com/Conecta-IFSP/BACKEND/commit/23ab910) |
-| DOCUMENTATION | main | [50383b6](https://github.com/Conecta-IFSP/DOCUMENTATION/commit/50383b6cd1da8084a5a6ca88634dfa42df4b9d92) |
+Esta documentação descreve o comportamento implementado nessa base, conferido em 27/11/2026. Nos dois repositórios, a branch de trabalho e de entrega é a `main`. Alterações no código devem atualizar, na mesma entrega, os requisitos, diagramas, dicionários e testes afetados.
 
-## Proposta e fundamentos
+## Leitura recomendada
 
-- [Proposta, arquitetura, versões, padrões, RNFs e catálogo de API](Fundamentos)
+1. [Padrão da documentação](Padrao-da-documentacao): nomenclatura, conteúdo obrigatório e critérios de qualidade.
+2. [Arquitetura e tecnologias](Arquitetura-e-tecnologias): componentes, segurança, bibliotecas e versões exatas.
+3. [Catálogo da API e regras](Catalogo-da-API-e-regras): rotas, guards, corpos e regras de negócio de cada controller.
+4. Documentos do incremento correspondente.
+5. [Tratamento das avaliações](Tratamento-das-avaliacoes): o que foi feito para cada observação do professor e o que ainda falta.
+6. [Catálogo de softwares e licenças](Catalogo-de-softwares-e-licencas): bibliotecas, serviços e ferramentas usados e suas licenças.
 
-## Incremento 1
+## Estrutura
 
-- [Contas e configurações](Incremento-1-Contas-e-configuracoes)
-- [Organizações e vínculos](Incremento-1-Organizacoes)
-- [Comissões e integrantes](Incremento-1-Comissoes)
-- [Administração do sistema](Incremento-1-Sistema)
+```text
+DOCUMENTATION/
+├── README.md
+├── PADRAO-DOCUMENTACAO.md
+├── ARQUITETURA-E-TECNOLOGIAS.md
+├── CATALOGO-API-E-REGRAS.md
+├── CATALOGO-SOFTWARES-E-LICENCAS.md
+├── TRATAMENTO-AVALIACAO.md
+├── licencas/
+├── 1 - Proposta Inicial/
+├── 2 - Incremento 1/
+│   ├── cadastro-usuario/
+│   ├── cadastro-organizacao/
+│   ├── cadastro-comissao/
+│   ├── configuracoes-usuario/
+│   └── informacao-sistemas/
+├── 3 - Incremento 2/
+│   └── reunioes/
+└── 4 - Incremento 3/
+    ├── atas/
+    ├── manual-de-utilizacao/
+    ├── relatorio-individual/
+    └── votacao/
+```
 
-## Incremento 2
+Cada módulo deve possuir: visão geral, casos de uso com o diagrama em SVG, requisitos funcionais, diagrama e dicionário de classes, diagrama e dicionário relacional, requisitos não funcionais, diagramas de sequência e testes.
 
-- [Reuniões, convites e presenças](Incremento-2-Reunioes-e-presencas)
+### Proposta Inicial
 
-## Incremento 3
+- [Objetivos da proposta](Proposta-inicial-objetivos), com a situação na entrega final.
+- [Pesquisa de mercado](Proposta-inicial-pesquisa-de-mercado): concorrentes e validação com o público.
 
-- [Atas e aprovação](Incremento-3-Atas)
-- [Votações](Incremento-3-Votacoes)
-- [Relatório individual](Incremento-3-Relatorio-individual)
-- [Notificações e presença por link](Incremento-3-Notificacoes-e-acesso)
-- [Manual de utilização](Incremento-3-Manual)
+### Incremento 1
 
-## Referências compartilhadas
+- [Cadastro de comissão](Incremento-1-Cadastro-de-comissao)
+- [Cadastro de organização](Incremento-1-Cadastro-de-organizacao)
+- [Cadastro de usuário](Incremento-1-Cadastro-de-usuario)
+- [Configurações de usuário](Incremento-1-Configuracoes-de-usuario)
+- [Informações do sistema](Incremento-1-Informacoes-do-sistema)
 
-- [Diagramas de domínio e relacional; dicionários de todas as entidades](Modelo-de-dados)
-- [Resultados, roteiros de teste e limitações conhecidas](Validacao-e-testes)
+Cada pasta do Incremento 1 contém os mesmos dez documentos e o SVG do diagrama de casos de uso, e segue o modelo definido em [Padrão da documentação](Padrao-da-documentacao).
 
-## Como ler os diagramas
+### Incremento 2
 
-Os diagramas de caso de uso usam atores, elipses e fronteira do sistema. Classes usam dependência tracejada e composição quando o objeto é parte do documento pai. Diagramas de sequência identificam métodos reais; requisições HTTP estão nas notas e contratos. O diagrama relacional é lógico: o armazenamento físico usa coleções e subdocumentos MongoDB.
+- [Reuniões](Incremento-2-Reunioes): agendamento, edição e cancelamento, convites, entrada e saída (com saída automática no término), link de presença, correção de horários, lista de presença em PDF e anexos da pauta.
 
-## Organização e histórico
+### Incremento 3
 
-A edição consolida as antigas páginas por artefato em 14 páginas de conteúdo. A versão anterior permanece no histórico Git da Wiki. Os arquivos de proposta, PDF do manual e registros de teste publicados no repositório DOCUMENTATION permanecem preservados; os links desta Wiki apontam para commits específicos para manter a rastreabilidade.
+- [Atas de reunião](Incremento-3-Atas-de-reuniao): redação, envio com prazo, aprovação (automática no fim do prazo para quem não respondeu) e reprovação, versões e PDF.
+- [Manual de utilização](Incremento-3-Manual-de-utilizacao): tela Ajuda com perguntas frequentes e manual completo em PDF.
+- [Relatório individual](Incremento-3-Relatorio-individual): reuniões com presença confirmada por período, vínculos atuais com organizações e comissões, e exportação em PDF e CSV.
+- [Votação na reunião](Incremento-3-Votacao-na-reuniao): abertura e encerramento pelo presidente, que escolhe se a votação é fechada (ninguém vê quem votou em quê) ou aberta (todos veem depois do encerramento), voto único dos presentes numa opção, em branco ou nulo, e resultado.
 
-## Materiais preservados no repositório
+## Licença
 
-Os arquivos por incremento continuam disponíveis como registro de entrega. A especificação consolidada desta Wiki usa o código das revisões acima; testes históricos permanecem identificados pela origem.
+O Conecta+ é distribuído sob a licença MIT, com o aviso `Copyright (c) 2026 Equipe Conecta+`, no código e na documentação. O texto está em [LICENSE](https://raw.githubusercontent.com/wiki/Conecta-IFSP/DOCUMENTATION/assets/LICENSE), e as licenças das bibliotecas e ferramentas usadas estão no [Catálogo de softwares e licenças](Catalogo-de-softwares-e-licencas).
 
-- [1 - PropostaInicial](https://github.com/Conecta-IFSP/DOCUMENTATION/tree/50383b6cd1da8084a5a6ca88634dfa42df4b9d92/1%20-%20PropostaInicial)
-- [2 - Incremento1](https://github.com/Conecta-IFSP/DOCUMENTATION/tree/50383b6cd1da8084a5a6ca88634dfa42df4b9d92/2%20-%20Incremento1)
-- [3 - Incremento2](https://github.com/Conecta-IFSP/DOCUMENTATION/tree/50383b6cd1da8084a5a6ca88634dfa42df4b9d92/3%20-%20Incremento2)
-- [4 - Incremento3](https://github.com/Conecta-IFSP/DOCUMENTATION/tree/50383b6cd1da8084a5a6ca88634dfa42df4b9d92/4%20-%20Incremento3)
+## Repositórios relacionados
+
+- [Frontend](https://github.com/Conecta-IFSP/FRONTEND)
+- [Backend](https://github.com/Conecta-IFSP/BACKEND)
+- [Organização no GitHub](https://github.com/Conecta-IFSP)
+
+## Projeto acadêmico
+
+Projeto desenvolvido no **Instituto Federal de São Paulo — IFSP**.

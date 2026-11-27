@@ -36,7 +36,7 @@ Ficam fora deste módulo a edição das perguntas e do manual pelo próprio apli
 |   5 | [Requisitos não funcionais](Incremento-3-Manual-de-utilizacao-5-Requisitos-nao-funcionais)    | Critérios de qualidade com medida e verificação.                           |
 |   6 | [Diagramas de sequência](Incremento-3-Manual-de-utilizacao-6-Diagramas-de-sequencia)             | Mensagens entre telas, componentes e bibliotecas.                          |
 |   7 | [Testes](Incremento-3-Manual-de-utilizacao-7-Testes)                                          | Testes automatizados, inspeções e roteiros manuais.                        |
-|   — | [Manual do Usuário (PDF)](https://raw.githubusercontent.com/wiki/Conecta-IFSP/DOCUMENTATION/assets/manual-usuario-manual.pdf)                                      | Cópia do arquivo que vai dentro do aplicativo (`FRONTEND/assets/manual/manual.pdf`). |
+|   — | [Manual do Usuário (PDF)](https://github.com/Conecta-IFSP/DOCUMENTATION/blob/main/4%20-%20Incremento%203/manual-de-utilizacao/manual-usuario/manual.pdf)                                      | Cópia do arquivo que vai dentro do aplicativo (`FRONTEND/assets/manual/manual.pdf`). |
 
 ## Rastreabilidade
 
